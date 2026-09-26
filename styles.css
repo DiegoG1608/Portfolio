@@ -1,0 +1,66 @@
+@font-face {
+    font-family: 'FuenteNav';
+    src: url('/fonts/Brigends\ Expanded.otf');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Principal';
+    src: url('/fonts/SK\ Akademkniga\ Trial\ Regular\ 400.ttf');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'FuentePuesto';
+    src: url('/fonts/Cocogoose-Pro-Regular-trial.ttf');
+    font-weight: normal;
+    font-style: normal;
+}
+
+.bg-body-tertiary{
+    background-color: black !important;
+    color: rgb(250, 194, 110);
+    border-bottom: solid 3px rgb(250, 194, 110);
+    /* box-shadow: 0px 10px 15px 1px rgba(250, 194, 110, 0.486), 0px -8px 15px 0px rgba(250, 194, 110, 0.486) inset; */
+    box-shadow: 0px 10px 15px 1px rgba(250, 194, 110, 0.315);
+
+    /* box-shadow: rgba(50, 50, 93, 0.25) 0px 30px 60px -12px inset, rgba(0, 0, 0, 0.3) 0px 18px 36px -18px inset; */
+}
+
+.navtext{
+    font-family: 'FuenteNav', sans-serif;
+    color: rgb(250, 194, 110);
+}
+
+body{
+    background-color: black;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.671), rgba(0, 0, 0, 0.671)), url(/assets/background-2.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.nombre
+{
+    font-family: 'Principal', sans-serif;
+    text-align: center;
+    font-size: 60px;
+    color: rgb(250, 194, 110);
+    text-shadow: 0px 0px 15px rgba(250, 194, 110, 0.637);
+}
+
+.puesto
+{
+    font-family: 'FuentePuesto', sans-serif;
+    text-align: center;
+    font-size: 30px;
+    color: rgb(255, 255, 255);
+    text-shadow: 0px 0px 15px rgba(255, 255, 255, 0.637);
+}
+
+.infoPrincipal
+{
+    margin: 100px;
+}
