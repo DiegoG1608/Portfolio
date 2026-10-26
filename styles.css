@@ -19,6 +19,13 @@
     font-style: normal;
 }
 
+@font-face {
+    font-family: 'FuenteFooter';
+    src: url('/fonts/AlteHaasGroteskBold.ttf');
+    font-weight: normal;
+    font-style: normal;
+}
+
 .bg-body-tertiary{
     background-color: black !important;
     color: rgb(250, 194, 110);
@@ -63,4 +70,185 @@ body{
 .infoPrincipal
 {
     margin: 100px;
+}
+
+
+.div-desc
+{
+    background-image: url(/assets/background-blanco.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    border-top: solid 10px rgb(250, 194, 110);
+    border-bottom: solid 10px rgb(250, 194, 110);
+}
+
+.desc{
+    font-family: 'FuentePuesto', sans-serif;
+    text-align: center;
+    padding: 100px;
+    font-size: 20px;
+}
+
+.div-marco-sup-desc{
+    text-align: center;
+}
+
+.marco-sup-desc{
+    width: 560px;
+}
+
+.div-marco-inf-desc{
+    text-align: center;
+}
+
+.marco-inf-desc{
+    width: 560px;
+    transform: scaleY(-1);
+}
+
+
+.proyectos
+{
+    font-family: 'Principal', sans-serif;
+    text-align: center;
+    font-size: 60px;
+    color: rgb(250, 194, 110);
+    text-shadow: 0px 0px 15px rgba(250, 194, 110, 0.637);
+}
+
+.tituloProyectos
+{
+    margin-top: 100px;
+}
+
+
+.flip-card {
+  background-color: transparent;
+  width: 100%;
+  max-width: 300px;
+  height: 420px; /* Aumentado para que quepan tus textos */
+  perspective: 1000px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  box-sizing: border-box;
+}
+
+/* CARA FRONTAL CON IMAGEN */
+.flip-card-front {
+  background-color: #0e1a40; 
+  border: 2px solid #946b2d;
+  overflow: hidden; /* Evita que la imagen se salga de los bordes redondeados */
+}
+
+/* Asegura que tus imágenes cubran toda la tarjeta frontal y se vean bien */
+.flip-card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* CARA TRASERA CON TUS TEXTOS */
+.flip-card-back {
+  background-color: #946b2d;
+  color: #0e1a40;
+  transform: rotateY(180deg);
+  border: 2px solid #0e1a40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.flip-card-back h3 {
+  font-family: "Cinzel Decorative", serif;
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.flip-card-back p {
+  font-family: "Cinzel Decorative", serif;
+  font-size: 0.95rem; /* Tamaño de letra ajustado */
+  line-height: 1.4;
+  margin: 0;
+  text-align: justify; /* Hace que el texto se vea más ordenado */
+}
+
+
+
+
+
+
+
+
+
+
+.footer{
+    justify-content: center;
+    text-align: center;
+
+    margin-top: 50px;
+    padding-top: 60px;
+    padding-bottom: 60px;
+
+    background-color: black !important;
+    color: rgb(250, 194, 110);
+    border-top: solid 3px rgb(250, 194, 110);
+    /* box-shadow: 0px 10px 15px 1px rgba(250, 194, 110, 0.486), 0px -8px 15px 0px rgba(250, 194, 110, 0.486) inset; */
+    box-shadow: 0px -10px 15px 1px rgba(250, 194, 110, 0.315);
+}
+
+.botones-footer{
+    justify-content: center;
+    text-align: center;
+}
+
+
+.boton-f{
+    color: rgb(250, 194, 110);
+    background-color: black;
+    border: solid 3px rgb(250, 194, 110);
+    box-shadow: 0px 0px 15px 1px rgba(250, 194, 110, 0.445);
+
+    margin-left: 10px;
+    margin-right: 10px;
+    transition: transform 0.3s ease;
+}
+
+.boton-f:hover{
+    color: rgb(250, 194, 110);
+    background-color: rgb(90, 72, 46);
+    border: solid 3px rgb(250, 194, 110);
+    box-shadow: 0px 0px 15px 1px rgba(250, 194, 110, 0.445);
+
+    margin-left: 10px;
+    margin-right: 10px;
+    transform: scale(1.2);
+}
+
+.copy-footer{
+    margin-top: 20px;
+    font-family: 'FuenteFooter', sans-serif;
 }
