@@ -267,7 +267,7 @@
 
 body{
     background-color: black;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.671), rgba(0, 0, 0, 0.671)), url(/assets/background-2.jpg);
+    background-image: linear-gradient(rgba(0, 0, 0, 0.671), rgba(0, 0, 0, 0.671)), url(assets/background-2.jpg);
     background-size: cover;
     background-repeat: no-repeat;
     background-attachment: fixed;
