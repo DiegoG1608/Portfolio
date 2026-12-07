@@ -1,27 +1,27 @@
 @font-face {
     font-family: 'FuenteNav';
-    src: url('/fonts/Brigends\ Expanded.otf');
+    src: url('fonts/Brigends\ Expanded.otf');
     font-weight: normal;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'Principal';
-    src: url('/fonts/SK\ Akademkniga\ Trial\ Regular\ 400.ttf');
+    src: url('fonts/SK\ Akademkniga\ Trial\ Regular\ 400.ttf');
     font-weight: normal;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'FuentePuesto';
-    src: url('/fonts/Cocogoose-Pro-Regular-trial.ttf');
+    src: url('fonts/Cocogoose-Pro-Regular-trial.ttf');
     font-weight: normal;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'FuenteFooter';
-    src: url('/fonts/AlteHaasGroteskBold.ttf');
+    src: url('fonts/AlteHaasGroteskBold.ttf');
     font-weight: normal;
     font-style: normal;
 }
@@ -29,7 +29,7 @@
 
 @font-face {
     font-family: 'TituloProyecto';
-    src: url('/fonts/High Speed.ttf');
+    src: url('fonts/High Speed.ttf');
     font-weight: normal;
     font-style: normal;
 }
@@ -37,7 +37,7 @@
 
 @font-face {
     font-family: 'BotonesModal';
-    src: url('/fonts/ST-SimpleSquare.otf');
+    src: url('fonts/ST-SimpleSquare.otf');
     font-weight: normal;
     font-style: normal;
 }
@@ -377,7 +377,7 @@ body{
 
 .div-desc
 {
-    background-image: url(/assets/background-blanco.jpg);
+    background-image: url(assets/background-blanco.jpg);
     background-size: cover;
     background-repeat: no-repeat;
     border-top: solid 10px rgb(250, 194, 110);
@@ -485,7 +485,7 @@ body{
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background-image: url(/assets/card-back-4.jpg);
+  background-image: url(assets/card-back-4.jpg);
   background-size: cover;
     background-repeat: no-repeat;
     font-family: 'FuentePuesto', sans-serif;
