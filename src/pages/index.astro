@@ -1,0 +1,244 @@
+---
+import { LIST_EXPERIENCIA } from "../Experiencia.js";
+import { LIST_PROYECTOS } from "../Proyectos.js";
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Diego Glez</title>
+
+    <link rel="icon" type="image/png" href="/assets/icono-pagina.png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" 
+    rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" 
+    crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/styles.css">
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+
+    
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary navbar sticky-top">
+    <div class="container-fluid">
+        <a class="navbar-brand navtext" href="#">Diego González Celis</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            
+            <li class="nav-item">
+                <a class="nav-link navtext nav-item-custom d-flex align-items-center gap-2"
+                href="#descrip">
+                    <div class="img-sep">
+                        <img src="/assets/description.png"
+                            alt="Descripción"
+                            class="img-nav">
+                    </div>
+                    <span class="nav-name">Descripción</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link navtext nav-item-custom d-flex align-items-center gap-2"
+                href="#exp">
+                <div class="img-sep">
+                    <img src="/assets/experience.png"
+                        alt="Experiencia"
+                        class="img-nav">
+                </div>
+                    <span class="nav-name">Experiencia</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link navtext nav-item-custom d-flex align-items-center gap-2"
+                href="#projects">
+                <div class="img-sep">
+                    <img src="/assets/projects.png"
+                        alt="Proyectos"
+                        class="img-nav">
+                </div>
+                    <span class="nav-name">Proyectos</span>
+                </a>
+            </li>
+            
+        </ul>
+        </div>
+    </div>
+    </nav>
+    <div class="row infoPrincipal">
+        <div class="col-md-8 info-diego">
+            <h1 class="nombre">DIEGO GONZALEZ CELIS</h1>
+            <h1 class="puesto">Desarrollador Java Full Stack JR.</h1>
+        </div>
+        <div class="col-md-4 foto-wrapper">
+            <div class="border-wrap">
+                <div class="border-glow"></div>
+                <div class="border-glow border-glow-mirror"></div>
+                <div class="border-line"></div>
+                <img src="/assets/face.jpeg" alt="Mi cara" class="foto-perfil" />
+            </div>
+        </div>
+    </div>
+
+    <div class="div-marco-sup-desc">
+        <img src="/assets/marco blanco 1.png" alt="" class="marco-sup-desc">
+    </div>
+    <div class="div-desc" id="descrip">
+        <p class="desc">
+            Soy desarrollador web, apasionado por la tecnología, la programación y el desarrollo de videojuegos. Me interesa crear
+            soluciones digitales funcionales, intuitivas y atractivas, combinando mis conocimientos técnicos con mi creatividad.<br><br>
+
+            Cuento con experiencia desarrollando interfaces y aplicaciones web utilizando tecnologías como HTML, CSS, JavaScript, Bootstrap,
+            Angular y Laravel, además de trabajar con bases de datos y herramientas como Git y GitHub. También he desarrollado proyectos de videojuegos,
+            incluyendo experiencias realizadas con Unity.<br><br>
+
+            Mi objetivo es seguir creciendo profesionalmente, participar en proyectos que representen nuevos retos y desarrollar
+            soluciones que aporten valor, especialmente dentro del desarrollo web y la industria de los videojuegos.
+        </p>
+    </div>
+    <div class="div-marco-inf-desc">
+        <img src="/assets/marco blanco 1.png" alt="" class="marco-inf-desc">
+    </div>
+
+
+    <div class="tituloProyectos">
+        <h1 class="proyectos experienciaTitulo" id="exp">EXPERIENCIA</h1>
+    </div>
+
+    <section class="container py-5" id="experiencia">
+
+    <div class="border-glow"></div>
+    <div class="border-glow border-glow-mirror"></div>
+    <div class="border-line"></div>
+    <!-- <h1 class="titulo-seccion">EXPERIENCIA</h1> -->
+
+    <ol class="timeline">
+        {LIST_EXPERIENCIA.map((exp) => (
+            <li class="timeline-item">
+                <span class="timeline-dot"></span>
+
+                <time class="timeline-fecha">
+                    {exp.fechaInicio} — {exp.fechaFin}
+                </time>
+
+                <h3 class="timeline-puesto">
+                    {exp.puesto}
+                    {exp.fechaFin === "Actualidad" && (
+                        <span class="timeline-actual">Actual</span>
+                    )}
+                </h3>
+
+                <p class="timeline-empresa">{exp.empresa}</p>
+                <p class="timeline-desc">{exp.descripcion}</p>
+
+                <div class="d-flex flex-wrap gap-2">
+                    {exp.tecnologias.map((tech) => (
+                        <span class="tech-tag">{tech}</span>
+                    ))}
+                </div>
+            </li>
+        ))}
+    </ol>
+</section>
+
+    <div class="tituloProyectos">
+        <h1 class="proyectos" id="projects">PROYECTOS</h1>
+    </div>
+
+
+    
+<section class="container py-5" id="proyectos">
+    <div class="row g-4 justify-content-center">
+        {LIST_PROYECTOS.map((proyecto) => (
+            <div class="col-12 col-md-6 col-lg-4 d-flex justify-content-center">
+                <div class="flip-card">
+                    
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <img src="/assets/card.jpeg" alt="Card de proyecto" />
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="proyectoTitulo">{proyecto.titulo}</h3>
+                            <p>{proyecto.descripcionCorta}</p>
+                            <button
+                                type="button"
+                                class="btn btn-gamer boton-proyecto"
+                                data-bs-toggle="modal"
+                                data-bs-target="#proyectoModal"
+                                data-id={proyecto.id}
+                            >
+                                <i class="bi bi-eye-fill"></i> Ver proyecto
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        ))}
+    </div>
+</section>
+
+
+
+
+
+
+<div class="modal fade" id="proyectoModal" tabindex="-1" aria-labelledby="modalTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div class="w-100">
+                    <span class="modal-tag">// PROJECT_FILE</span>
+                    <h2 class="modal-title" id="modalTitulo"></h2>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+
+            <div class="modal-body">
+                <img id="modalImagen" src="" alt="" class="img-fluid mb-3 w-100" />
+                <p id="modalDescripcion"></p>
+
+                <span class="modal-tag mt-3">// TECH_STACK</span>
+                <div id="modalTecnologias" class="d-flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="modal-footer justify-content-start gap-2">
+                <a id="modalDemo" href="#" target="_blank" rel="noopener" class="btn btn-gamer">
+                    <i class="bi bi-play-fill"></i> Ver demo
+                </a>
+                <div id="modalRepos" class="d-flex flex-wrap gap-2"></div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+    <footer>
+        <div class="footer">
+            <div class="botones-footer">
+            <button type="button" class="btn btn-primary boton-f"><i class="bi bi-github"></i></button>
+            <button type="button" class="btn btn-primary boton-f"><i class="bi bi-linkedin"></i></button>
+            <button type="button" class="btn btn-primary boton-f"><i class="bi bi-envelope-fill"></i></button>
+            </div>
+            <p class="copy-footer">© 2026 Diego González Celis.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" 
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" 
+    crossorigin="anonymous"></script>
+    
+    <script>
+    import "../app.js";
+    </script>
+</body>
+</html>
