@@ -42,7 +42,7 @@ import { LIST_PROYECTOS } from "../Proyectos.js";
                             alt="Descripción"
                             class="img-nav">
                     </div>
-                    <span class="nav-name">Descripción</span>
+                    <span class="nav-name">Sobre Mi</span>
                 </a>
             </li>
             <li class="nav-item">
@@ -90,7 +90,11 @@ import { LIST_PROYECTOS } from "../Proyectos.js";
     <div class="div-marco-sup-desc">
         <img src="assets/marco blanco 1.png" alt="" class="marco-sup-desc">
     </div>
-    <div class="div-desc" id="descrip">
+
+    <div class="tituloProyectos">
+        <h1 class="proyectos" id="descrip">SOBRE MI</h1>
+    </div>
+    <div class="div-desc">
         <p class="desc">
             Soy desarrollador web, apasionado por la tecnología, la programación y el desarrollo de videojuegos. Me interesa crear
             soluciones digitales funcionales, intuitivas y atractivas, combinando mis conocimientos técnicos con mi creatividad.<br><br>
@@ -108,7 +112,12 @@ import { LIST_PROYECTOS } from "../Proyectos.js";
     </div>
 
 
-    <div class="tituloProyectos">
+
+    <div class="div-marco-exp div-exp-sup">
+        <img src="assets/marco-2.png" alt="" class="marco-exp">
+    </div>
+    <div class="tituloProyectos tituloExp">
+        
         <h1 class="proyectos experienciaTitulo" id="exp">EXPERIENCIA</h1>
     </div>
 
@@ -147,7 +156,16 @@ import { LIST_PROYECTOS } from "../Proyectos.js";
         ))}
     </ol>
 </section>
+<div class="div-marco-exp div-exp-inf">
+        <img src="assets/marco-2.png" alt="" class="marco-exp">
+    </div>
 
+
+
+
+    <div class="div-marco-sup-desc">
+        <img src="assets/marco blanco 1.png" alt="" class="marco-sup-desc">
+    </div>
     <div class="tituloProyectos">
         <h1 class="proyectos" id="projects">PROYECTOS</h1>
     </div>
@@ -155,6 +173,9 @@ import { LIST_PROYECTOS } from "../Proyectos.js";
 
     
 <section class="container py-5" id="proyectos">
+    <div class="border-glow"></div>
+    <div class="border-glow border-glow-mirror"></div>
+    <div class="border-line"></div>
     <div class="row g-4 justify-content-center">
         {LIST_PROYECTOS.map((proyecto) => (
             <div class="col-12 col-md-6 col-lg-4 d-flex justify-content-center">
@@ -183,6 +204,9 @@ import { LIST_PROYECTOS } from "../Proyectos.js";
         ))}
     </div>
 </section>
+<div class="div-marco-inf-desc">
+        <img src="assets/marco blanco 1.png" alt="" class="marco-inf-desc">
+    </div>
 
 
 
