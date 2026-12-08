@@ -1,6 +1,8 @@
 ---
 import { LIST_EXPERIENCIA } from "../Experiencia.js";
 import { LIST_PROYECTOS } from "../Proyectos.js";
+import { LIST_EDUCACION } from "../Educacion.js";
+import { LIST_CERTIFICACIONES } from "../Certificaciones.js";
 ---
 <!DOCTYPE html>
 <html lang="es">
@@ -39,7 +41,7 @@ import { LIST_PROYECTOS } from "../Proyectos.js";
                 href="#descrip">
                     <div class="img-sep">
                         <img src="assets/description.png"
-                            alt="Descripción"
+                            alt="Sobre mi"
                             class="img-nav">
                     </div>
                     <span class="nav-name">Sobre Mi</span>
@@ -58,6 +60,17 @@ import { LIST_PROYECTOS } from "../Proyectos.js";
             </li>
             <li class="nav-item">
                 <a class="nav-link navtext nav-item-custom d-flex align-items-center gap-2"
+                href="#edu">
+                <div class="img-sep">
+                    <img src="assets/education.png"
+                        alt="Educación"
+                        class="img-nav">
+                </div>
+                    <span class="nav-name">Educación</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link navtext nav-item-custom d-flex align-items-center gap-2"
                 href="#projects">
                 <div class="img-sep">
                     <img src="assets/projects.png"
@@ -67,14 +80,36 @@ import { LIST_PROYECTOS } from "../Proyectos.js";
                     <span class="nav-name">Proyectos</span>
                 </a>
             </li>
+            <li class="nav-item">
+                <a class="nav-link navtext nav-item-custom d-flex align-items-center gap-2"
+                href="#cert">
+                <div class="img-sep">
+                    <img src="assets/certificados-icon.png"
+                        alt="Certificados"
+                        class="img-nav">
+                </div>
+                    <span class="nav-name">Certificiones</span>
+                </a>
+            </li>
             
         </ul>
         </div>
     </div>
     </nav>
+
+
+
+
+
+
+
+
+
+
+
     <div class="row infoPrincipal">
         <div class="col-md-8 info-diego">
-            <h1 class="nombre">DIEGO GONZALEZ CELIS</h1>
+            <h1 class="nombre">DIEGO GONZÁLEZ CELIS</h1>
             <h1 class="puesto">Desarrollador Java Full Stack JR.</h1>
         </div>
         <div class="col-md-4 foto-wrapper">
@@ -86,6 +121,14 @@ import { LIST_PROYECTOS } from "../Proyectos.js";
             </div>
         </div>
     </div>
+
+
+
+
+
+
+
+
 
     <div class="div-marco-sup-desc">
         <img src="assets/marco blanco 1.png" alt="" class="marco-sup-desc">
@@ -110,6 +153,14 @@ import { LIST_PROYECTOS } from "../Proyectos.js";
     <div class="div-marco-inf-desc">
         <img src="assets/marco blanco 1.png" alt="" class="marco-inf-desc">
     </div>
+
+
+
+
+
+
+
+
 
 
 
@@ -163,8 +214,50 @@ import { LIST_PROYECTOS } from "../Proyectos.js";
 
 
 
-    <div class="div-marco-sup-desc">
+
+
+<div class="div-marco-sup-desc">
         <img src="assets/marco blanco 1.png" alt="" class="marco-sup-desc">
+    </div>
+
+<div class="tituloProyectos">
+    <h1 class="proyectos experienciaTitulo" id="edu">EDUCACIÓN</h1>
+</div>
+
+<section class="container py-5" id="educacion">
+    <div class="border-glow"></div>
+    <div class="border-glow border-glow-mirror"></div>
+    <div class="border-line"></div>
+
+    <ol class="timeline">
+        {LIST_EDUCACION.map((edu) => (
+            <li class="timeline-item">
+                <span class="timeline-dot"></span>
+
+                <time class="timeline-fecha">
+                    {edu.fechaInicio} — {edu.fechaFin}
+                </time>
+
+                <h3 class="timeline-puesto">{edu.titulo}</h3>
+                <p class="timeline-empresa">{edu.institucion}</p>
+            </li>
+        ))}
+    </ol>
+</section>
+<div class="div-marco-inf-desc">
+        <img src="assets/marco blanco 1.png" alt="" class="marco-inf-desc">
+    </div>
+
+
+
+
+
+
+
+
+
+    <div class="div-marco-exp div-exp-sup">
+        <img src="assets/marco-2.png" alt="" class="marco-exp">
     </div>
     <div class="tituloProyectos">
         <h1 class="proyectos" id="projects">PROYECTOS</h1>
@@ -204,8 +297,8 @@ import { LIST_PROYECTOS } from "../Proyectos.js";
         ))}
     </div>
 </section>
-<div class="div-marco-inf-desc">
-        <img src="assets/marco blanco 1.png" alt="" class="marco-inf-desc">
+<div class="div-marco-exp div-exp-inf">
+        <img src="assets/marco-2.png" alt="" class="marco-exp">
     </div>
 
 
@@ -243,6 +336,66 @@ import { LIST_PROYECTOS } from "../Proyectos.js";
         </div>
     </div>
 </div>
+
+
+
+
+
+
+
+<div class="div-marco-sup-desc">
+        <img src="assets/marco blanco 1.png" alt="" class="marco-sup-desc">
+    </div>
+
+<div class="tituloProyectos">
+    <h1 class="proyectos experienciaTitulo" id="cert">CERTIFICACIONES</h1>
+</div>
+
+<section class="container py-5" id="certificaciones">
+    <div class="border-glow"></div>
+    <div class="border-glow border-glow-mirror"></div>
+    <div class="border-line"></div>
+
+    <div class="row g-4 justify-content-center">
+        {LIST_CERTIFICACIONES.map((cert) => (
+            <div class="col-12 col-md-6 col-lg-4 d-flex">
+                <article class="cert-card">
+                    {cert.imagen ? (
+                        <div class="cert-imagen">
+                            <img src={cert.imagen} alt={`Certificado: ${cert.titulo}`} loading="lazy" />
+                        </div>
+                    ) : (
+                        <i class="bi bi-patch-check-fill cert-icono"></i>
+                    )}
+
+                    <h3 class="cert-titulo">{cert.titulo}</h3>
+                    <p class="cert-entidad">{cert.entidad}</p>
+                    <time class="cert-fecha">{cert.fecha}</time>
+
+                    {cert.enlace && (
+                        <a
+                            href={cert.enlace}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn btn-gamer cert-btn"
+                        >
+                            <i class="bi bi-box-arrow-up-right"></i> Ver certificado
+                        </a>
+                    )}
+                </article>
+            </div>
+        ))}
+    </div>
+</section>
+
+
+
+<div class="div-marco-inf-desc">
+        <img src="assets/marco blanco 1.png" alt="" class="marco-inf-desc">
+    </div>
+
+
+
 
 
 

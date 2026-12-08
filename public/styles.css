@@ -7,7 +7,7 @@
 
 @font-face {
     font-family: 'Principal';
-    src: url('fonts/SK\ Akademkniga\ Trial\ Regular\ 400.ttf');
+    src: url('fonts/Alien\ Future.ttf');
     font-weight: normal;
     font-style: normal;
 }
@@ -260,6 +260,8 @@
 
 #descrip,
 #exp,
+#edu,
+#cert,
 #projects {
     scroll-margin-top: 130px;   /* ajusta a la altura de tu navbar */
 }
@@ -277,7 +279,7 @@ body{
 {
     font-family: 'Principal', sans-serif;
     text-align: center;
-    font-size: 60px;
+    font-size: 80px;
     color: rgb(250, 194, 110);
     text-shadow: 0px 0px 15px rgba(250, 194, 110, 0.637);
 }
@@ -432,7 +434,7 @@ body{
 {
     font-family: 'Principal', sans-serif;
     text-align: center;
-    font-size: 60px;
+    font-size: 80px;
     color: rgb(250, 194, 110);
     text-shadow: 0px 0px 15px rgba(250, 194, 110, 0.637);
 }
@@ -975,7 +977,9 @@ body{
 }
 
 #experiencia,
-#proyectos {
+#proyectos,
+#certificaciones,
+#educacion {
     --color: #FAC26E;
     --radius: 20px;
     position: relative;
@@ -988,7 +992,9 @@ body{
 
 /* El contenido va por encima del brillo */
 #experiencia > *:not(.border-glow):not(.border-line),
-#proyectos > *:not(.border-glow):not(.border-line) {
+#proyectos > *:not(.border-glow):not(.border-line),
+#certificaciones > *:not(.border-glow):not(.border-line),
+#educacion > *:not(.border-glow):not(.border-line) {
     position: relative;
     z-index: 1;
 }
@@ -996,8 +1002,12 @@ body{
 /* El gradiente ahora es un aro: ocupa toda la capa y solo se ve el borde */
 #experiencia .border-glow::before,
 #proyectos .border-glow::before,
+#certificaciones .border-glow::before,
+#educacion .border-glow::before,
 #experiencia .border-line::before,
-#proyectos .border-line::before {
+#proyectos .border-line::before,
+#certificaciones .border-line::before,
+#educacion .border-line::before {
     top: 0;
     left: 0;
     width: 100%;
@@ -1022,17 +1032,23 @@ body{
 
 /* Grosor del aro del brillo (se desenfoca con tu blur de 10px) */
 #experiencia .border-glow,
-#proyectos .border-glow {
+#proyectos .border-glow,
+#certificaciones .border-glow,
+#educacion .border-glow {
     border-radius: calc(var(--radius) + 5px);
 }
 #experiencia .border-glow::before,
-#proyectos .border-glow::before {
+#proyectos .border-glow::before,
+#certificaciones .border-glow::before,
+#educacion .border-glow::before {
     padding: 8px;
     border-radius: inherit;
 }
 
 /* Grosor del aro de la línea nítida */
 #experiencia .border-line::before,
+#educacion .border-line::before,
+#certificaciones .border-line::before,
 #proyectos .border-line::before {
     padding: 2px;
     border-radius: inherit;
@@ -1040,6 +1056,8 @@ body{
 
 /* Línea fija en el borde exterior */
 #experiencia::after,
+#educacion::after,
+#certificaciones::after,
 #proyectos::after {
     content: '';
     position: absolute;
@@ -1050,9 +1068,107 @@ body{
     pointer-events: none;
 }
 
-.experienciaTitulo{
-    padding-bottom: 40px;
+
+#educacion .timeline-item {
+    margin-bottom: 2rem;
 }
+
+.experienciaTitulo{
+    padding-bottom: 0px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ==============================
+   CERTIFICACIONES
+   ============================== */
+.cert-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    padding: 1.6rem 1.2rem;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(250, 194, 110, 0.5);
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.cert-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--neon);
+    box-shadow: 0 0 18px var(--neon-glow);
+}
+
+.cert-icono {
+    font-size: 2rem;
+    color: var(--neon);
+    text-shadow: 0 0 12px var(--neon-glow);
+    margin-bottom: 0.8rem;
+}
+
+.cert-titulo {
+    font-size: 1.15rem;
+    line-height: 1.3;
+    color: #fff;
+    margin-bottom: 0.5rem;
+}
+
+.cert-entidad {
+    color: var(--neon);
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+}
+
+.cert-fecha {
+    margin-top: auto;               /* empuja la fecha al fondo y alinea las tarjetas */
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    color: var(--neon);
+    background: rgba(250, 194, 110, 0.08);
+    border: 1px solid rgba(250, 194, 110, 0.5);
+    padding: 0.1rem 0.6rem;
+}
+
+.cert-btn {
+    margin-top: 1rem;
+}
+
+.cert-imagen {
+    width: 100%;
+    aspect-ratio: 4 / 3;                 /* todas las imágenes del mismo tamaño */
+    margin-bottom: 1rem;
+    background: #000;
+    border: 1px solid rgba(250, 194, 110, 0.5);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.cert-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;                 /* muestra el certificado completo */
+    transition: transform 0.4s ease;
+}
+
+.cert-card:hover .cert-imagen img {
+    transform: scale(1.05);
+}
+
 
 
 
@@ -1101,7 +1217,7 @@ html, body {
         align-items: center;
         justify-content: center;
     }
-    .nombre { font-size: clamp(1.8rem, 7vw, 3.75rem); }
+    .nombre { font-size: clamp(2.1rem, 7vw, 3.75rem); }
     .puesto { font-size: clamp(1rem, 3.8vw, 1.9rem); }
 
     /* Descripción */
@@ -1117,7 +1233,7 @@ html, body {
     }
 
     /* Títulos de sección */
-    .proyectos { font-size: clamp(2rem, 9vw, 3.75rem); }
+    .proyectos { font-size: clamp(2.2rem, 9vw, 3.75rem); }
     .tituloProyectos { margin-top: 60px; }
     .experienciaTitulo { padding-bottom: 20px; }
 }
@@ -1142,7 +1258,7 @@ html, body {
     }
 
     /* Experiencia: se deja margen para que el brillo no se corte */
-    #experiencia, #proyectos {
+    #experiencia, #proyectos, #certificaciones, #educacion {
         width: calc(100% - 2rem);
         --radius: 14px;
     }
