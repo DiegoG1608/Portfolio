@@ -960,31 +960,82 @@ body{
     margin-bottom: 80px;
 }
 
-/* Brillo en experiencia y proyectos: reutiliza el CSS de la foto */
+/* ==============================
+   EXPERIENCIA Y PROYECTOS: marco con brillo giratorio
+   ============================== */
+
+/* Ángulo animable (hace girar el gradiente sin usar el elemento gigante) */
+@property --angulo {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+}
+@keyframes girar-angulo {
+    to { --angulo: 360deg; }
+}
+
 #experiencia,
 #proyectos {
     --color: #FAC26E;
     --radius: 20px;
     position: relative;
     border-radius: var(--radius);
+    background-color: #00000096;          /* fondo semitransparente */
+    box-shadow:
+        0 0 25px rgba(250, 194, 110, 0.18),            /* resplandor exterior */
+        inset 0 0 35px rgba(250, 194, 110, 0.07);      /* resplandor interior */
 }
 
-/* Panel opaco: hace el papel de la imagen y tapa el centro del glow */
-#experiencia::before,
-#proyectos::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-color: #050505;
-    border-radius: calc(var(--radius) - 1px);
-    z-index: 1;
-}
-
-/* El contenido va encima del panel */
+/* El contenido va por encima del brillo */
 #experiencia > *:not(.border-glow):not(.border-line),
 #proyectos > *:not(.border-glow):not(.border-line) {
     position: relative;
     z-index: 1;
+}
+
+/* El gradiente ahora es un aro: ocupa toda la capa y solo se ve el borde */
+#experiencia .border-glow::before,
+#proyectos .border-glow::before,
+#experiencia .border-line::before,
+#proyectos .border-line::before {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform: none;
+    background-image: conic-gradient(
+        from var(--angulo),
+        transparent 0,
+        var(--color) 12.5%,
+        transparent 25%
+    );
+    animation-name: girar-angulo;          /* duración y delay siguen siendo los tuyos */
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    mask-composite: exclude;
+}
+
+/* Grosor del aro del brillo (se desenfoca con tu blur de 10px) */
+#experiencia .border-glow,
+#proyectos .border-glow {
+    border-radius: calc(var(--radius) + 5px);
+}
+#experiencia .border-glow::before,
+#proyectos .border-glow::before {
+    padding: 8px;
+    border-radius: inherit;
+}
+
+/* Grosor del aro de la línea nítida */
+#experiencia .border-line::before,
+#proyectos .border-line::before {
+    padding: 2px;
+    border-radius: inherit;
 }
 
 /* Línea fija en el borde exterior */
@@ -998,7 +1049,6 @@ body{
     z-index: 2;
     pointer-events: none;
 }
-
 
 .experienciaTitulo{
     padding-bottom: 40px;
@@ -1093,7 +1143,7 @@ html, body {
 
     /* Experiencia: se deja margen para que el brillo no se corte */
     #experiencia, #proyectos {
-        width: calc(100% - 2.5rem);
+        width: calc(100% - 2rem);
         --radius: 14px;
     }
     .timeline { padding-left: 1.4rem; }
