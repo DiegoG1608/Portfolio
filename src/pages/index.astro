@@ -3,6 +3,7 @@ import { LIST_EXPERIENCIA } from "../Experiencia.js";
 import { LIST_PROYECTOS } from "../Proyectos.js";
 import { LIST_EDUCACION } from "../Educacion.js";
 import { LIST_CERTIFICACIONES } from "../Certificaciones.js";
+import { HABILIDADES_TECNICAS, HABILIDADES_BLANDAS, TECH_COLORES } from "../Habilidades.js";
 ---
 <!DOCTYPE html>
 <html lang="es">
@@ -151,6 +152,43 @@ import { LIST_CERTIFICACIONES } from "../Certificaciones.js";
             me permitan aportar soluciones, adquirir experiencia y crecer profesionalmente.
         </p>
     </div>
+
+    <section class="container" id="habilidades">
+    <div class="row g-4">
+
+        <div class="col-12 col-lg-8">
+            <h2 class="skills-titulo">// HABILIDADES TÉCNICAS</h2>
+
+            {HABILIDADES_TECNICAS.map((grupo) => (
+                <div class="skill-grupo">
+                    <h3 class="skill-categoria">{grupo.categoria}</h3>
+                    <div class="d-flex flex-wrap gap-2">
+                        {grupo.items.map((item) => (
+                        <span
+                            class="skill-tag"
+                            style={`--tag-color: ${TECH_COLORES[item] ?? "#FAC26E"}`}
+                        >
+                            {item}
+                        </span>
+                    ))}
+                    </div>
+                </div>
+            ))}
+        </div>
+
+        <div class="col-12 col-lg-4">
+            <h2 class="skills-titulo">// HABILIDADES BLANDAS</h2>
+            <div class="d-flex flex-wrap gap-2">
+                {HABILIDADES_BLANDAS.map((item) => (
+                    <span class="soft-tag">{item}</span>
+                ))}
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
     <div class="div-marco-inf-desc">
         <img src="assets/marco blanco 1.png" alt="" class="marco-inf-desc">
     </div>

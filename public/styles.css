@@ -412,6 +412,103 @@ body{
     filter: brightness(0.6);
 }
 
+
+
+
+/* ==============================
+   HABILIDADES
+   ============================== */
+#habilidades {
+    margin-top: 3rem;
+    padding: 2rem 1.6rem;
+    background-color: #0000009f;
+    border: 1px solid rgba(250, 194, 110, 0.5);
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(250, 194, 110, 0.12);
+}
+
+.skills-titulo {
+    font-family: "Rajdhani", sans-serif;
+    font-weight: 600;
+    font-style: italic;
+    font-size: 2rem;
+    letter-spacing: 3px;
+    color: var(--neon-2);
+    text-shadow: 0 0 8px var(--neon-2-glow);
+    margin-bottom: 1.4rem;
+}
+
+.skill-grupo {
+    margin-bottom: 1.5rem;
+}
+.skill-grupo:last-child {
+    margin-bottom: 0;
+}
+
+.skill-categoria {
+    font-family: "Rajdhani", sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--neon);
+    border-left: 3px solid var(--neon);
+    padding-left: 0.7rem;
+    margin-bottom: 0.7rem;
+}
+
+/* Habilidades blandas: etiqueta blanca para diferenciarlas de las técnicas */
+.soft-tag {
+    font-family: "Rajdhani", sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 0.2rem 0.7rem;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+.soft-tag:hover {
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+}
+
+
+.skill-tag {
+    font-family: "Rajdhani", sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--tag-color, var(--neon));
+    background: color-mix(in srgb, var(--tag-color, #FAC26E) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--tag-color, #FAC26E) 55%, transparent);
+    padding: 0.2rem 0.7rem;
+    transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.skill-tag:hover {
+    background: color-mix(in srgb, var(--tag-color, #FAC26E) 22%, transparent);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--tag-color, #FAC26E) 60%, transparent);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 575.98px) {
+    #habilidades {
+        padding: 1.4rem 1rem;
+        margin-left: 0.75rem;
+        margin-right: 0.75rem;
+    }
+    .soft-tag { font-size: 0.8rem; }
+}
+
+
+
+
+
+
+
+
+
 .div-marco-exp{
     text-align: center;
 
