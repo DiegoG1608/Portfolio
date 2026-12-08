@@ -17,7 +17,14 @@ if (modal) {
         img.src = proyecto.captura;
         img.alt = `Captura de ${proyecto.titulo}`;
 
-        document.getElementById("modalDemo").href = proyecto.demo;
+        const btnDemo = document.getElementById("modalDemo");
+        if (proyecto.demo) {
+            btnDemo.href = proyecto.demo;
+            btnDemo.classList.remove("d-none");
+        } else {
+            btnDemo.removeAttribute("href");
+            btnDemo.classList.add("d-none");
+        }
 
         const contenedorRepos = document.getElementById("modalRepos");
         contenedorRepos.innerHTML = "";
