@@ -1275,7 +1275,21 @@ body{
 
 
 
+/* Botón de CV en el navbar */
+.btn-cv {
+    margin-right: 20px;
+    padding: 0.45rem 1.1rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
 
+@media (max-width: 991.98px) {
+    .btn-cv {
+        display: block;
+        margin: 0.5rem 20px 1rem;
+        text-align: center;
+    }
+}
 
 
 

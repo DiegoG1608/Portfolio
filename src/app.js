@@ -54,7 +54,7 @@ if (modal) {
 
 const menu = document.getElementById("navbarSupportedContent");
 
-document.querySelectorAll(".navbar .nav-link").forEach((link) => {
+document.querySelectorAll(".navbar .nav-link, .navbar .btn-cv").forEach((link) => {
     link.addEventListener("click", () => {
         if (menu.classList.contains("show")) {
             bootstrap.Collapse.getInstance(menu)?.hide();
@@ -73,3 +73,6 @@ if (window.matchMedia("(hover: none)").matches) {
         });
     });
 }
+
+
+
