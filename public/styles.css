@@ -944,6 +944,44 @@ body{
 }
 
 
+
+/* Aportación del proyecto */
+.modal-meta {
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    color: var(--neon);
+    margin: 0.2rem 0 0.6rem;
+}
+
+.aporte-lista {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0.5rem;
+}
+.aporte-lista li {
+    position: relative;
+    padding-left: 1.4rem;
+    margin-bottom: 0.4rem;
+    line-height: 1.5;
+    color: #cfcfcf;
+}
+.aporte-lista li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: var(--neon);
+    text-shadow: 0 0 8px var(--neon-glow);
+}
+
+.modal-texto {
+    line-height: 1.6;
+    border-left: 3px solid var(--neon);
+    padding-left: 1rem;
+    margin-bottom: 0.5rem;
+    color: #cfcfcf;
+}
+
+
 /* Etiquetas de tecnologías */
 .tech-tag {
     font-family: "Rajdhani", sans-serif;

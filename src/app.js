@@ -1,8 +1,13 @@
 import { LIST_PROYECTOS } from "./Proyectos.js";
 
-console.log("aaaa")
-
 const modal = document.getElementById("proyectoModal");
+
+// Muestra u oculta un bloque opcional del modal según tenga texto o no
+function mostrarOpcional(idWrap, idTexto, texto) {
+    const wrap = document.getElementById(idWrap);
+    document.getElementById(idTexto).textContent = texto ?? "";
+    wrap.classList.toggle("d-none", !texto);
+}
 
 if (modal) {
     modal.addEventListener("show.bs.modal", (event) => {
@@ -10,25 +15,35 @@ if (modal) {
         const proyecto = LIST_PROYECTOS.find((p) => p.id === id);
         if (!proyecto) return;
 
+        // Título y descripción
         document.getElementById("modalTitulo").textContent = proyecto.titulo;
         document.getElementById("modalDescripcion").textContent = proyecto.descripcion;
 
+        // Captura
         const img = document.getElementById("modalImagen");
         img.src = proyecto.captura;
         img.alt = `Captura de ${proyecto.titulo}`;
 
-        const btnDemo = document.getElementById("modalDemo");
-        if (proyecto.demo) {
-            btnDemo.href = proyecto.demo;
-            btnDemo.classList.remove("d-none");
-        } else {
-            btnDemo.removeAttribute("href");
-            btnDemo.classList.add("d-none");
-        }
+        // Equipo y duración
+        const meta = [proyecto.equipo, proyecto.duracion].filter(Boolean).join(" · ");
+        const metaEl = document.getElementById("modalEquipo");
+        metaEl.textContent = meta;
+        metaEl.classList.toggle("d-none", !meta);
 
-        const contenedorRepos = document.getElementById("modalRepos");
-        contenedorRepos.innerHTML = "";
+        // Lista de aportaciones
+        const listaAporte = document.getElementById("modalAporte");
+        listaAporte.innerHTML = "";
+        (proyecto.aporte ?? []).forEach((punto) => {
+            const li = document.createElement("li");
+            li.textContent = punto;
+            listaAporte.appendChild(li);
+        });
 
+        // Resultado y aprendizaje (opcionales)
+        mostrarOpcional("modalResultadoWrap", "modalResultado", proyecto.resultado);
+        mostrarOpcional("modalAprendizajeWrap", "modalAprendizaje", proyecto.aprendizaje);
+
+        // Tecnologías
         const contenedorTech = document.getElementById("modalTecnologias");
         contenedorTech.innerHTML = "";
         (proyecto.tecnologias ?? []).forEach((tech) => {
@@ -38,12 +53,24 @@ if (modal) {
             contenedorTech.appendChild(span);
         });
 
+        // Botón de demo (se oculta si el proyecto no tiene)
+        const btnDemo = document.getElementById("modalDemo");
+        if (proyecto.demo) {
+            btnDemo.href = proyecto.demo;
+            btnDemo.classList.remove("d-none");
+        } else {
+            btnDemo.removeAttribute("href");
+            btnDemo.classList.add("d-none");
+        }
+
+        // Repositorios
+        const contenedorRepos = document.getElementById("modalRepos");
+        contenedorRepos.innerHTML = "";
         proyecto.repositorios.forEach((repo) => {
             const a = document.createElement("a");
             a.href = repo.url;
             a.target = "_blank";
             a.rel = "noopener";
-            //a.className = "btn btn-outline-dark";
             a.className = "btn btn-gamer-outline";
             a.innerHTML = `<i class="bi bi-github"></i> ${repo.nombre}`;
             contenedorRepos.appendChild(a);
@@ -51,7 +78,7 @@ if (modal) {
     });
 }
 
-
+// Cerrar el menú del navbar en móvil al hacer clic en un enlace
 const menu = document.getElementById("navbarSupportedContent");
 
 document.querySelectorAll(".navbar .nav-link, .navbar .btn-cv").forEach((link) => {
@@ -62,8 +89,6 @@ document.querySelectorAll(".navbar .nav-link, .navbar .btn-cv").forEach((link) =
     });
 });
 
-
-
 // Voltear cards con un toque (solo en pantallas táctiles)
 if (window.matchMedia("(hover: none)").matches) {
     document.querySelectorAll(".flip-card").forEach((card) => {
@@ -73,6 +98,4 @@ if (window.matchMedia("(hover: none)").matches) {
         });
     });
 }
-
-
 
