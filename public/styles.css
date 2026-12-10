@@ -299,7 +299,15 @@ body{
     margin: 100px;
 }
 
+.github{
+    margin-right: 30px;
+}
 
+.redes{
+    text-align: center;
+    align-items: center;
+    margin-top: 30px;
+}
 
 /*Foto perfil*/
 
