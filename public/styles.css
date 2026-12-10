@@ -1478,3 +1478,83 @@ html, body {
 .navbar-toggler-icon {
     filter: invert(1) sepia(1) saturate(4) hue-rotate(345deg);
 }
+
+
+
+
+
+
+
+
+
+
+
+/* ==============================
+   FORMULARIO DE CONTACTO
+   ============================== */
+#contacto {
+    max-width: 720px;
+}
+
+.form-contacto {
+    padding: 2rem 1.6rem;
+    background-color: #0000009f;
+    border: 1px solid rgba(250, 194, 110, 0.5);
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(250, 194, 110, 0.12);
+}
+
+.form-etiqueta {
+    display: block;
+    font-family: "Rajdhani", sans-serif;
+    font-weight: 600;
+    font-style: italic;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    color: var(--neon-2);
+    text-shadow: 0 0 8px var(--neon-2-glow);
+    margin-bottom: 0.3rem;
+}
+
+.form-campo {
+    display: block;
+    width: 100%;
+    margin-bottom: 1.2rem;
+    padding: 0.7rem 0.9rem;
+    font-family: "Rajdhani", sans-serif;
+    font-size: 1.1rem;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(250, 194, 110, 0.5);
+    border-radius: 0;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-campo::placeholder {
+    color: #8a8a8a;
+}
+.form-campo:focus {
+    outline: none;
+    border-color: var(--neon);
+    box-shadow: 0 0 12px var(--neon-glow);
+}
+textarea.form-campo {
+    resize: vertical;
+}
+
+.form-estado {
+    margin: 1rem 0 0;
+    min-height: 1.4rem;
+    font-size: 1rem;
+}
+.form-estado.ok    { color: #66bb6a; }
+.form-estado.error { color: #ff6b6b; }
+
+@media (max-width: 575.98px) {
+    .form-contacto {
+        padding: 1.4rem 1rem;
+        margin: 0 0.75rem;
+    }
+    .form-contacto .btn-gamer {
+        width: 100%;
+    }
+}

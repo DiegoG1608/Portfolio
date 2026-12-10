@@ -461,6 +461,40 @@ import { HABILIDADES_TECNICAS, HABILIDADES_BLANDAS, TECH_COLORES } from "../Habi
 
 
 
+<div class="tituloProyectos">
+    <h1 class="proyectos experienciaTitulo" id="contact">CONTACTO</h1>
+</div>
+
+<section class="container py-5" id="contacto">
+    <form id="formContacto" class="form-contacto" novalidate>
+        <input type="hidden" name="access_key" value="fde25768-86d3-4552-ab82-da2e1bc95f37">
+        <input type="hidden" name="from_name" value="Formulario de contacto - Portafolio">
+
+        <!-- Anti-spam: los robots lo llenan, las personas no lo ven -->
+        <input type="checkbox" name="botcheck" class="d-none" tabindex="-1" autocomplete="off">
+
+        <label for="correo" class="form-etiqueta">// CORREO</label>
+        <input type="email" id="correo" name="email" class="form-campo" placeholder="tucorreo@ejemplo.com" required>
+
+        <label for="asunto" class="form-etiqueta">// ASUNTO</label>
+        <input type="text" id="asunto" name="subject" class="form-campo" placeholder="¿De qué quieres hablar?" required>
+
+        <label for="mensaje" class="form-etiqueta">// MENSAJE</label>
+        <textarea id="mensaje" name="message" class="form-campo" rows="6" placeholder="Escribe tu mensaje..." required></textarea>
+
+        <button type="submit" id="btnEnviar" class="btn btn-gamer">
+            <i class="bi bi-send-fill"></i> Enviar mensaje
+        </button>
+
+        <p id="formEstado" class="form-estado" role="status" aria-live="polite"></p>
+    </form>
+</section>
+
+
+
+
+
+
     <footer>
         <div class="footer">
             <div class="botones-footer">

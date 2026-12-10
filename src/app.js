@@ -99,3 +99,53 @@ if (window.matchMedia("(hover: none)").matches) {
     });
 }
 
+
+
+
+
+// Formulario de contacto
+const form = document.getElementById("formContacto");
+
+if (form) {
+    const btn = document.getElementById("btnEnviar");
+    const estado = document.getElementById("formEstado");
+
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        if (!form.checkValidity()) {
+            estado.textContent = "Completa todos los campos con un correo válido.";
+            estado.className = "form-estado error";
+            return;
+        }
+
+        const textoOriginal = btn.innerHTML;
+        btn.disabled = true;
+        btn.textContent = "Enviando...";
+        estado.textContent = "";
+
+        try {
+            const datos = Object.fromEntries(new FormData(form));
+            const resp = await fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                body: JSON.stringify(datos)
+            });
+            const resultado = await resp.json();
+
+            if (resp.ok && resultado.success) {
+                estado.textContent = "¡Mensaje enviado! Te responderé pronto.";
+                estado.className = "form-estado ok";
+                form.reset();
+            } else {
+                throw new Error(resultado.message || "Error al enviar");
+            }
+        } catch {
+            estado.textContent = "No se pudo enviar. Inténtalo de nuevo o escríbeme directamente por correo.";
+            estado.className = "form-estado error";
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = textoOriginal;
+        }
+    });
+}
